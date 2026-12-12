@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Website Made For You 💜</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cute Bold Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Fredoka"', 'cursive', 'sans-serif'],
+                        sans: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        twilight: '#1c132c',
+                        plumdeep: '#281a40',
+                        plumink: '#2d1b4e',
+                        lilac: '#e0c3fc',
+                        orchid: '#c77dff',
+                        amethyst: '#9d4edd',
+                        lavblush: '#f3d5ff',
+                        warmcream: '#fff9fb',
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 4.5s ease-in-out infinite',
+                        'wiggle': 'wiggle 2.5s ease-in-out infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                        'heartbeat': 'heartbeat 1.25s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-4deg)' },
+                            '50%': { transform: 'rotate(4deg)' },
+                        },
+                        heartbeat: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '20%': { transform: 'scale(1.16)' },
+                            '40%': { transform: 'scale(1)' },
+                            '60%': { transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        body {
+            background: radial-gradient(circle at 18% 12%, #352059 0%, #281a40 45%, #1c132c 100%);
+            color: #fff9fb;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .lav-glass {
+            background: linear-gradient(135deg, rgba(243, 213, 255, 0.14) 0%, rgba(157, 78, 221, 0.09) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid rgba(224, 195, 252, 0.28);
+            box-shadow: 0 18px 40px rgba(14, 7, 26, 0.45), inset 0 1px 1px rgba(255, 249, 251, 0.35);
+        }
+
+        .cream-card {
+            background: linear-gradient(180deg, #fff9fb 0%, #f7e8ff 100%);
+            color: #2d1b4e;
+            border: 3px solid #e0c3fc;
+            box-shadow: 0 22px 55px rgba(16, 8, 30, 0.5), 0 0 0 6px rgba(224, 195, 252, 0.14);
+        }
+
+        .bouncy-tile {
+            transition: transform 0.4s var(--spring), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .bouncy-tile:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: rgba(243, 213, 255, 0.65);
+            box-shadow: 0 22px 46px rgba(157, 78, 221, 0.32);
+        }
+
+        .heading-glow {
+            text-shadow: 0 6px 24px rgba(199, 125, 255, 0.45);
+        }
+
+        #curtainLeft, #curtainRight {
+            transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+        }
+        #introOverlay.curtains-open #curtainLeft {
+            transform: translateX(-103%);
+        }
+        #introOverlay.curtains-open #curtainRight {
+            transform: translateX(103%);
+        }
+        #introCenter {
+            transition: opacity 0.5s ease, transform 0.6s var(--spring);
+        }
+        #introOverlay.curtains-open #introCenter {
+            opacity: 0;
+            transform: scale(0.85);
+            pointer-events: none;
+        }
+
+        @keyframes sealCrack {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            45% { transform: scale(1.2) rotate(-10deg); opacity: 1; }
+            100% { transform: scale(0) rotate(22deg); opacity: 0; }
+        }
+        .seal-broken {
+            animation: sealCrack 0.5s forwards var(--spring);
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        .pulse-ring-active {
+            animation: pulseRing 0.65s ease-out forwards;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1c132c; }
+        ::-webkit-scrollbar-thumb { background: #9d4edd; border-radius: 9999px; }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-amethyst/40 selection:text-warmcream">
+
+    <!-- ===================================================================== -->
+    <!-- SAFE CUSTOMIZATION ZONE: EDIT ANY TEXT, PHOTO OR MUSIC HERE!          -->
+    <!-- Because everything uses backticks (`), apostrophes like I'm or you're  -->
+    <!-- will NEVER break the page!                                            -->
+    <!-- ===================================================================== -->
+    <script>
+        const CONFIG = {
+            // 1. Names
+            crushName: `Shyris`,
+            senderName: `Angeloqt`,
+
+            // 2. Music: use a direct MP3/audio URL, or put song.mp3 beside this HTML file.
+            // Example: musicUrl: `song.mp3`,  (leave empty to use the built-in music box)
+            musicUrl: `1.mp3`,
+
+            // 3. Polaroid Photo (Put an image filename like `her.jpg`, or paste an image URL, or leave `` to upload on the page)
+            photoUrl: `shyris.jpg`,
+            polaroidCaption: `My crushiecakes💜`,
+
+            // 4. Intro & Hero Texts
+            introBadge: `For You Only ✨`,
+            introTitle: `A Website to lighten ur mood `,
+            introSubtitle: `Turn up your sound & tap the glowing charm to open what I made for you 💜`,
+            heroBadge: `Made Especially For You`,
+            heroSubtitle: `I built this little lavender world just to tell you how much you brighten every single one of my days.`,
+
+            // 5. Four "Little Things I Adore" Bento Cards (edit each title/text below)
+            bentoTitle: `Little Things I Adore`,
+            card1Title: `Why You're My Favorite Notification`,
+            card1Text: `No matter how busy or tiring my day is, seeing your name pop up on my screen instantly makes me smile like an idiot.`,
+
+            card2Title: `Your eyes`,
+            card2Text: `Your eyes is genuinely my favorite eyes in the world. It lights up the entire room every single time.`,
+
+            card3Title: `Every Little Detail`,
+            card3Text: `From your kindness to your adorable sense of humor everything about you feels effortlessly special.`,
+
+            card4Title: `My Favorite Plot Twist`,
+            card4Text: `I never expected to fall for someone this fast, yet getting closer to you turned out to be the best plot twist of my year.`,
+
+            // 6. Confession Letter Text (Press Enter for new paragraphs; keep the backticks!)
+            letterSectionTitle: `Unfold My Heart`,
+            letterText: `I don't know the exact moment it happened, only that somewhere between our random talks and the times you made me laugh without even trying, you became my favorite person to look forward to.
+
+Everything about you your smile, your warmth, and the little details that make you who you are—has completely won me over.
+
+I didn't want to keep this a secret anymore, so I made this little lavender space just to be honest with you: I really, truly like you!`,
+            letterSignOff: `With all my courage,`,
+
+            // 7. Final Question & Date Ideas
+            questionSubtitle: `Be honest... I promise it'll be super fun! ✨`,
+            yesButtonText: `Yes! 💜`,
+            noButtonText: `Let me think 🙈`,
+            dateIdeas: [
+                { icon: `☕`, title: `Coffee & Pastries ☕`, subtitle: `Warm lattes, sweet treats & cozy talks` },
+                { icon: `🌙`, title: `Stargazing & Drive 🌙`, subtitle: `Late night playlist & city lights` },
+                { icon: `🧋`, title: `Arcade & Boba 🧋`, subtitle: `Winning plushies & sweet boba runs` },
+                { icon: `🌸`, title: `Sunset Picnic 🌸`, subtitle: `Golden hour snacks & good vibes` }
+            ]
+        };
+    </script>
+
+    <!-- Full-Screen Background Lavender Petals & Sparkles Canvas -->
+    <canvas id="lavenderCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Soft Ambient Radial Glows -->
+    <div class="fixed top-[-10%] left-[-8%] w-[44vw] h-[44vw] rounded-full bg-amethyst/20 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-8%] w-[46vw] h-[46vw] rounded-full bg-lilac/15 blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- TOP FLOATING BAR -->
+    <header id="topBar" class="fixed top-4 left-4 right-4 z-40 flex items-center justify-between pointer-events-none opacity-0 transition-opacity duration-700">
+        <button type="button" id="openDrawerBtn" class="pointer-events-auto lav-glass px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold text-lavblush hover:text-white hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
+            <span>Customize ✏️</span>
+        </button>
+
+        <button type="button" id="musicToggleBtn" class="pointer-events-auto lav-glass px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold text-warmcream hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+            <span id="musicEq" class="flex items-end gap-0.5 h-3.5">
+                <span class="w-1 bg-lilac rounded-full h-2 animate-pulse"></span>
+                <span class="w-1 bg-orchid rounded-full h-3.5 animate-bounce"></span>
+                <span class="w-1 bg-lavblush rounded-full h-1.5 animate-pulse"></span>
+                <span class="w-1 bg-lilac rounded-full h-3 animate-bounce"></span>
+            </span>
+            <span id="musicStatusText">Music: On</span>
+        </button>
+    </header>
+
+    <!-- 1. LAVENDER SILK CURTAIN & CRYSTAL PORTAL INTRO OVERLAY -->
+    <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden">
+        <div id="curtainLeft" class="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-[#2d194b] via-[#211338] to-[#170c29] border-r-2 border-lilac/25 shadow-[14px_0_45px_rgba(0,0,0,0.65)]"></div>
+        <div id="curtainRight" class="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-[#2d194b] via-[#211338] to-[#170c29] border-l-2 border-lilac/25 shadow-[-14px_0_45px_rgba(0,0,0,0.65)]"></div>
+
+        <div id="introCenter" class="relative z-10 flex flex-col items-center text-center px-6 max-w-md">
+            <div class="relative mb-6 flex items-center justify-center">
+                <svg class="w-44 h-44 sm:w-52 sm:h-52 text-lilac/35 animate-spin-slow" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="10 8"/>
+                    <circle cx="100" cy="100" r="72" fill="none" stroke="#c77dff" stroke-width="1.5" stroke-dasharray="4 10"/>
+                </svg>
+
+                <button type="button" id="openPortalIconBtn" aria-label="Open Lavender Secret" class="group absolute w-28 h-28 sm:w-32 sm:h-32 rounded-[2.2rem] rotate-6 hover:rotate-0 bg-gradient-to-br from-[#e0c3fc] via-[#c77dff] to-[#9d4edd] p-1 shadow-[0_0_50px_rgba(199,125,255,0.65)] hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <div class="w-full h-full rounded-[2rem] bg-[#281a40]/90 backdrop-blur-md flex items-center justify-center border border-white/40">
+                        <svg class="w-12 h-12 animate-heartbeat" viewBox="0 0 64 64" fill="none">
+                            <path d="M32 54C32 54 10 40.5 10 23.5C10 16.5 15.5 11 22.2 11C26.3 11 29.9 13 32 16.1C34.1 13 37.7 11 41.8 11C48.5 11 54 16.5 54 23.5C54 40.5 32 54 32 54Z" fill="url(#portalHeartGrad)"/>
+                            <path d="M45 14L47 9L49 14L54 16L49 18L47 23L45 18L40 16L45 14Z" fill="#fff9fb"/>
+                            <defs>
+                                <linearGradient id="portalHeartGrad" x1="10" y1="11" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#f3d5ff"/>
+                                    <stop offset="1" stop-color="#c77dff"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+
+            <span id="introBadgeEl" class="px-4 py-1.5 rounded-full lav-glass text-xs font-extrabold uppercase tracking-[0.2em] text-lilac mb-3">
+                For You Only ✨
+            </span>
+
+            <h1 id="introTitleEl" class="font-display text-4xl sm:text-5xl font-bold text-warmcream mb-3 leading-tight heading-glow">
+                A Little Lavender Secret
+            </h1>
+
+            <p id="introSubtitleEl" class="text-sm sm:text-base font-bold text-lavblush/90 mb-8 leading-relaxed">
+                Turn up your sound &amp; tap the glowing charm to open what I made for you 💜
+            </p>
+
+            <button type="button" id="openPortalBtn" class="px-8 py-4 rounded-full bg-gradient-to-r from-[#c77dff] via-[#9d4edd] to-[#7b2cbf] text-warmcream font-display text-lg sm:text-xl font-bold tracking-wide border-2 border-lilac/60 shadow-[0_12px_35px_rgba(157,78,221,0.55)] hover:shadow-[0_16px_45px_rgba(199,125,255,0.85)] hover:-translate-y-1 active:scale-95 transition-all cursor-pointer flex items-center gap-3">
+                <span>Tap to Unlock</span>
+                <span class="text-xl">🔮</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONFESSION EXPERIENCE -->
+    <main id="mainContent" class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-24 pb-28 opacity-0 transition-opacity duration-700">
+
+        <!-- 2. HERO SECTION -->
+        <section class="min-h-[82vh] flex flex-col items-center justify-center text-center py-6 relative">
+            <svg class="w-12 h-12 text-lilac/80 absolute top-4 left-2 sm:left-8 animate-float-slow pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M42 12C30 14 22 25 24 38C25.5 47 32 53 41 55C30 57 18 50 15 38C11.5 24 20 11 34 9C36.8 8.6 39.5 9.8 42 12Z" fill="currentColor"/>
+                <circle cx="46" cy="24" r="3" fill="#fff9fb"/>
+            </svg>
+            <svg class="w-14 h-14 text-orchid/85 absolute top-10 right-2 sm:right-10 animate-wiggle pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M32 52V14" stroke="#e0c3fc" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="32" cy="14" rx="5" ry="7" fill="#f3d5ff"/>
+                <ellipse cx="24" cy="23" rx="6" ry="4" transform="rotate(-25 24 23)" fill="#c77dff"/>
+                <ellipse cx="40" cy="23" rx="6" ry="4" transform="rotate(25 40 23)" fill="#c77dff"/>
+                <ellipse cx="23" cy="33" rx="6" ry="4" transform="rotate(-25 23 33)" fill="#9d4edd"/>
+                <ellipse cx="41" cy="33" rx="6" ry="4" transform="rotate(25 41 33)" fill="#9d4edd"/>
+            </svg>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full lav-glass text-xs font-extrabold uppercase tracking-widest text-lilac mb-4">
+                <span>💜</span>
+                <span id="heroBadgeEl">Made Especially For You</span>
+            </div>
+
+            <h1 class="font-display text-5xl sm:text-7xl font-bold leading-[1.08] mb-4 bg-gradient-to-r from-[#fff9fb] via-[#f3d5ff] to-[#c77dff] bg-clip-text text-transparent heading-glow">
+                For <span class="crush-name">Cutie</span> 💜
+            </h1>
+
+            <p id="heroSubtitleEl" class="text-base sm:text-xl font-bold text-lavblush/95 max-w-xl leading-relaxed mb-9">
+                I built this little lavender world just to tell you how much you brighten every single one of my days.
+            </p>
+
+            <!-- Polaroid + Heartbeat Sync -->
+            <div class="w-full max-w-lg mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 items-center mb-10">
+
+                <!-- POLAROID CARD -->
+                <div id="polaroidCard" class="cream-card rounded-3xl p-4 pb-5 -rotate-2 hover:rotate-0 transition-transform duration-300 shadow-2xl relative group">
+                    <input type="file" id="polaroidFileInput" accept="image/*" style="display:none">
+
+                    <div id="polaroidFrame" role="button" tabindex="0" aria-label="Upload or change photo of your favorite person" class="aspect-square rounded-2xl bg-gradient-to-br from-[#e0c3fc] via-[#c77dff] to-[#9d4edd] flex flex-col items-center justify-center relative overflow-hidden mb-3 cursor-pointer border-2 border-[#e0c3fc] select-none">
+                        <img id="polaroidImg" src="" alt="My Favorite Person" style="display:none" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div id="polaroidVignette" style="display:none" class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#281a40]/35 via-transparent to-[#e0c3fc]/15 ring-1 ring-inset ring-white/35"></div>
+
+                        <div id="polaroidPlaceholder" class="w-full h-full flex flex-col items-center justify-center p-3 text-center">
+                            <svg class="w-24 h-24 drop-shadow-md mb-1" viewBox="0 0 120 120" fill="none">
+                                <circle cx="60" cy="60" r="44" fill="#fff9fb" fill-opacity="0.25"/>
+                                <path d="M60 92C60 92 26 71 26 46C26 35 34.5 27 45 27C51.2 27 56.7 30 60 34.8C63.3 30 68.8 27 75 27C85.5 27 94 35 94 46C94 71 60 92 60 92Z" fill="#fff9fb"/>
+                                <circle cx="49" cy="53" r="3.5" fill="#2d1b4e"/>
+                                <circle cx="71" cy="53" r="3.5" fill="#2d1b4e"/>
+                                <ellipse cx="43" cy="59" rx="4.5" ry="2.5" fill="#f3d5ff"/>
+                                <ellipse cx="77" cy="59" rx="4.5" ry="2.5" fill="#f3d5ff"/>
+                                <path d="M55 58C57 61 63 61 65 58" stroke="#2d1b4e" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                            <span class="text-[11px] font-extrabold text-warmcream bg-twilight/45 backdrop-blur-sm px-3 py-1 rounded-full border border-white/35">
+                                Tap or drop her photo 📷
+                            </span>
+                        </div>
+
+                        <span id="polaroidActionBadge" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-twilight/80 text-warmcream backdrop-blur-md text-[11px] font-extrabold flex items-center gap-1 border border-lilac/45 shadow-md opacity-95 sm:opacity-85 group-hover:opacity-100 transition-opacity">
+                            <span>📷</span>
+                            <span id="polaroidBadgeLabel">Add Photo</span>
+                        </span>
+                    </div>
+
+                    <p id="polaroidCaptionEl" class="font-display text-lg sm:text-xl font-bold text-plumink">
+                        My Favorite Person 💜
+                    </p>
+                </div>
+
+                <!-- HEARTBEAT SYNC WIDGET -->
+                <div class="lav-glass rounded-3xl p-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-lilac mb-2">
+                        Heartbeat Sync
+                    </span>
+
+                    <div class="relative my-2 flex items-center justify-center">
+                        <span id="pulseRing1" class="absolute inset-0 rounded-full border-2 border-lilac opacity-0 pointer-events-none"></span>
+                        <span id="pulseRing2" class="absolute inset-0 rounded-full border-2 border-warmcream opacity-0 pointer-events-none"></span>
+
+                        <button type="button" id="heartSyncBtn" aria-label="Tap or hold to sync heartbeats" class="relative z-10 w-20 h-20 rounded-full bg-gradient-to-tr from-[#9d4edd] to-[#e0c3fc] flex items-center justify-center shadow-[0_0_30px_rgba(199,125,255,0.55)] active:scale-90 transition-transform cursor-pointer select-none">
+                            <span class="text-3xl animate-heartbeat">💓</span>
+                        </button>
+                    </div>
+
+                    <div class="w-full h-3.5 bg-twilight/75 rounded-full overflow-hidden p-0.5 border border-lilac/35 mt-3 mb-2">
+                        <div id="syncProgressBar" class="h-full w-[25%] rounded-full bg-gradient-to-r from-[#e0c3fc] via-[#c77dff] to-[#9d4edd] transition-all duration-300"></div>
+                    </div>
+
+                    <p id="syncStatusText" class="text-xs font-extrabold text-lavblush">
+                        Tap or hold heart to sync! (25%)
+                    </p>
+                </div>
+            </div>
+
+            <a href="#bentoSection" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-lilac hover:text-warmcream transition">
+                <span>Scroll For More</span>
+                <span class="animate-bounce">👇</span>
+            </a>
+        </section>
+
+        <!-- 3. 4-CARD PASTEL BENTO GRID -->
+        <section id="bentoSection" class="py-14 sm:py-20">
+            <div class="text-center mb-10">
+                <span class="px-4 py-1 rounded-full lav-glass text-xs font-extrabold uppercase tracking-widest text-lilac">
+                    Tap Each Card To Pop Sparkles ✨
+                </span>
+                <h2 id="bentoTitleEl" class="font-display text-4xl sm:text-5xl font-bold text-warmcream mt-3 heading-glow">
+                    Little Things I Adore
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                <div onclick="popBentoCard(this)" class="md:col-span-7 lav-glass bouncy-tile rounded-[2rem] p-7 cursor-pointer relative overflow-hidden">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-lilac/20 border border-lilac/40 flex items-center justify-center text-3xl">💌</div>
+                        <span class="bento-pill px-3 py-1 rounded-full bg-amethyst/35 text-lilac text-xs font-extrabold">Tap me!</span>
+                    </div>
+                    <h3 id="card1TitleEl" class="font-display text-2xl sm:text-3xl font-bold text-warmcream mb-2"></h3>
+                    <p id="card1TextEl" class="text-lavblush/90 font-bold text-base leading-relaxed"></p>
+                </div>
+
+                <div onclick="popBentoCard(this)" class="md:col-span-5 cream-card bouncy-tile rounded-[2rem] p-7 cursor-pointer relative overflow-hidden">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-amethyst/15 border border-amethyst/30 flex items-center justify-center text-3xl">🌸</div>
+                        <span class="bento-pill px-3 py-1 rounded-full bg-amethyst/15 text-amethyst text-xs font-extrabold">Tap me!</span>
+                    </div>
+                    <h3 id="card2TitleEl" class="font-display text-2xl font-bold text-plumink mb-2"></h3>
+                    <p id="card2TextEl" class="text-plumink/85 font-bold text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <div onclick="popBentoCard(this)" class="md:col-span-5 cream-card bouncy-tile rounded-[2rem] p-7 cursor-pointer relative overflow-hidden">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-amethyst/15 border border-amethyst/30 flex items-center justify-center text-3xl">✨</div>
+                        <span class="bento-pill px-3 py-1 rounded-full bg-amethyst/15 text-amethyst text-xs font-extrabold">Tap me!</span>
+                    </div>
+                    <h3 id="card3TitleEl" class="font-display text-2xl font-bold text-plumink mb-2"></h3>
+                    <p id="card3TextEl" class="text-plumink/85 font-bold text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <div onclick="popBentoCard(this)" class="md:col-span-7 lav-glass bouncy-tile rounded-[2rem] p-7 cursor-pointer relative overflow-hidden">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-lilac/20 border border-lilac/40 flex items-center justify-center text-3xl">🦋</div>
+                        <span class="bento-pill px-3 py-1 rounded-full bg-amethyst/35 text-lilac text-xs font-extrabold">Tap me!</span>
+                    </div>
+                    <h3 id="card4TitleEl" class="font-display text-2xl sm:text-3xl font-bold text-warmcream mb-2"></h3>
+                    <p id="card4TextEl" class="text-lavblush/90 font-bold text-base leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE WAX-SEALED LAVENDER ENVELOPE / LETTER -->
+        <section id="letterSection" class="py-14 sm:py-20">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="px-4 py-1 rounded-full lav-glass text-xs font-extrabold uppercase tracking-widest text-lilac">
+                        Secret Note 💌
+                    </span>
+                    <h2 id="letterSectionTitleEl" class="font-display text-4xl sm:text-5xl font-bold text-warmcream mt-3 heading-glow">
+                        Unfold My Heart
+                    </h2>
+                </div>
+
+                <div class="cream-card rounded-[2.5rem] p-7 sm:p-12 relative overflow-hidden">
+                    <div class="w-28 h-6 bg-orchid/35 rounded-full mx-auto -mt-3 mb-6 border border-white/60"></div>
+
+                    <!-- SEALED STATE -->
+                    <div id="waxSealedView" class="py-6 flex flex-col items-center text-center">
+                        <button type="button" id="waxSealBtn" aria-label="Break lavender wax seal" class="group relative w-24 h-24 rounded-full bg-gradient-to-br from-[#c77dff] via-[#9d4edd] to-[#7b2cbf] flex items-center justify-center shadow-[0_12px_30px_rgba(157,78,221,0.55)] border-4 border-[#f3d5ff] hover:scale-110 active:scale-95 transition-transform cursor-pointer mb-5">
+                            <svg class="w-11 h-11 text-warmcream drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </button>
+
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-plumink mb-2">
+                            Sealed For <span class="crush-name text-amethyst">Cutie</span>
+                        </h3>
+                        <p class="text-sm sm:text-base font-bold text-plumink/75 mb-6 max-w-sm">
+                            Tap the purple wax seal to break it open and read my confession!
+                        </p>
+                        <button type="button" id="waxSealPillBtn" class="px-6 py-2.5 rounded-full bg-amethyst text-warmcream font-display font-bold text-sm tracking-wide shadow-md hover:bg-[#7b2cbf] transition cursor-pointer">
+                            Break Wax Seal ✨
+                        </button>
+                    </div>
+
+                    <!-- UNSEALED LETTER CONTENT -->
+                    <div id="letterUnsealedView" class="hidden opacity-0 transition-opacity duration-700">
+                        <div class="flex items-center justify-between border-b-2 border-dashed border-lilac pb-4 mb-6">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-amethyst">
+                                Dear <span class="crush-name">Cutie</span>, 💜
+                            </h3>
+                            <span class="text-2xl">🌸</span>
+                        </div>
+
+                        <div id="letterParagraphsContainer" class="space-y-4 text-plumink font-bold text-base sm:text-lg leading-relaxed"></div>
+
+                        <div class="mt-8 pt-5 border-t-2 border-dashed border-lilac flex items-center justify-between">
+                            <div>
+                                <p id="letterSignOffEl" class="text-xs font-extrabold uppercase tracking-wider text-plumink/60">With all my courage,</p>
+                                <p class="font-display text-2xl font-bold text-amethyst sender-name mt-0.5">Your Admirer</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-lavblush flex items-center justify-center text-2xl animate-wiggle">
+                                💌
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. THE BIG QUESTION FINALE & VIP FIRST DATE TICKET GENERATOR -->
+        <section id="finaleSection" class="py-14 sm:py-20">
+            <div id="finaleCard" class="max-w-2xl mx-auto lav-glass rounded-[2.5rem] p-8 sm:p-12 text-center relative overflow-hidden border-2 border-lilac/40 shadow-[0_25px_70px_rgba(157,78,221,0.3)]">
+
+                <div id="questionView">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-amethyst/35 border border-lilac/40 text-lilac text-xs font-extrabold uppercase tracking-widest mb-4">
+                        The Big Question 💜
+                    </span>
+
+                    <h2 class="font-display text-4xl sm:text-6xl font-bold text-warmcream mb-4 leading-tight heading-glow">
+                        So, <span class="crush-name text-lilac">Shyrisss</span>...<br>
+                        Will you go on a date with me?
+                    </h2>
+
+                    <p id="dodgeHintText" class="text-sm sm:text-base font-bold text-lavblush mb-9 min-h-[1.75rem]">
+                        Be honest... I promise it'll be super fun! ✨
+                    </p>
+
+                    <div id="buttonArena" class="relative flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[130px] sm:min-h-[90px]">
+                        <button type="button" id="yesBtn" class="z-20 px-10 py-4 rounded-full bg-gradient-to-r from-[#e0c3fc] via-[#c77dff] to-[#9d4edd] text-twilight font-display font-bold text-xl sm:text-2xl shadow-[0_12px_35px_rgba(199,125,255,0.65)] hover:shadow-[0_16px_45px_rgba(224,195,252,0.9)] hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white/65">
+                            Yes! 💜
+                        </button>
+
+                        <button type="button" id="noBtn" class="z-10 px-6 py-3 rounded-full lav-glass text-lavblush font-display font-semibold text-base hover:text-white transition-all duration-200 cursor-pointer select-none">
+                            Let me think 🙈
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CELEBRATION & OFFICIAL VIP DATE PASS VIEW -->
+                <div id="celebrationView" class="hidden opacity-0 transition-opacity duration-700">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-[#9d4edd] to-[#f3d5ff] flex items-center justify-center text-4xl shadow-lg mb-4 animate-bounce">
+                        🥳
+                    </div>
+
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-warmcream mb-2 heading-glow">
+                        YAY!! Best Day Ever! 💜
+                    </h2>
+
+                    <p class="text-sm sm:text-base font-bold text-lavblush mb-6">
+                        Pick our date vibe below to update your Official VIP Date Pass &amp; screenshot it for me! 📸
+                    </p>
+
+                    <div id="dateChoicesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-7"></div>
+
+                    <div id="vipTicket" class="cream-card rounded-3xl overflow-hidden text-left max-w-md mx-auto shadow-2xl mb-6 transition-transform duration-300">
+                        <div class="bg-gradient-to-r from-[#9d4edd] via-[#c77dff] to-[#9d4edd] px-6 py-3.5 flex items-center justify-between text-warmcream">
+                            <span class="font-display font-bold tracking-wider text-sm uppercase">✨ Official VIP Date Pass ✨</span>
+                            <span class="text-xs font-extrabold bg-twilight/30 px-2.5 py-0.5 rounded-full">ADMIT 2</span>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-plumink/60">Selected Date Idea</p>
+                                    <h4 id="ticketDateTitle" class="font-display text-2xl font-bold text-plumink">Coffee &amp; Pastries ☕</h4>
+                                    <p id="ticketDateSubtitle" class="text-xs font-bold text-amethyst">Warm lattes, sweet treats &amp; cozy talks</p>
+                                </div>
+                                <span class="text-3xl">🎟️</span>
+                            </div>
+
+                            <div class="border-t-2 border-dashed border-orchid/50 my-4"></div>
+
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div>
+                                    <p class="font-extrabold uppercase text-plumink/55">VIP Guest</p>
+                                    <p class="font-display text-base font-bold text-plumink crush-name">Cutie</p>
+                                </div>
+                                <div>
+                                    <p class="font-extrabold uppercase text-plumink/55">Invited By</p>
+                                    <p class="font-display text-base font-bold text-plumink sender-name">Your Admirer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="showerHeartsBtn" class="px-6 py-2.5 rounded-full lav-glass text-xs font-extrabold uppercase tracking-widest text-lilac hover:text-white transition cursor-pointer">
+                        Shower More Lavender Hearts 💜
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="text-center text-xs font-bold text-lilac/65 pt-4">
+            <p>Made with lavender magic &amp; a huge crush 💜</p>
+        </footer>
+    </main>
+
+    <!-- 6. SLIDE-OVER CUSTOMIZE DRAWER -->
+    <div id="customizeDrawer" class="fixed inset-0 z-50 hidden bg-twilight/75 backdrop-blur-md">
+        <div class="ml-auto w-full max-w-md h-full bg-[#281a40] border-l-2 border-lilac/30 p-6 sm:p-8 overflow-y-auto shadow-2xl flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-lilac/20 mb-5">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🔮</span>
+                        <h3 class="font-display text-2xl font-bold text-warmcream">Customize Page</h3>
+                    </div>
+                    <button type="button" id="closeDrawerBtn" class="w-9 h-9 rounded-full lav-glass flex items-center justify-center text-lilac hover:text-white cursor-pointer font-bold">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Custom Music Section -->
+                    <div class="p-4 rounded-2xl bg-twilight/75 border-2 border-lilac/30">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-lilac mb-2">
+                            🎵 Background Music (MP3 / Audio)
+                        </label>
+                        <input type="file" id="musicFileInput" accept="audio/*" style="display:none">
+                        <div class="flex gap-2 mb-2">
+                            <button type="button" id="drawerUploadMusicBtn" class="flex-1 py-2 px-3 rounded-xl bg-amethyst/45 hover:bg-amethyst/65 border border-lilac/40 text-warmcream font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+                                <span>🎶</span>
+                                <span id="musicFileLabel">Choose Audio File</span>
+                            </button>
+                            <button type="button" id="drawerRemoveMusicBtn" style="display:none" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-lavblush font-bold text-xs cursor-pointer">
+                                Default Box
+                            </button>
+                        </div>
+                        <input id="1.mp3" type="text" placeholder="Or paste .mp3 filename / audio URL..." class="w-full px-3 py-2 rounded-xl bg-twilight border border-lilac/30 text-warmcream font-bold text-xs focus:outline-none focus:border-orchid">
+                    </div>
+
+                    <!-- Polaroid Photo Section -->
+                    <div class="p-4 rounded-2xl bg-twilight/75 border-2 border-lilac/30">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-lilac mb-2.5">
+                            "My Favorite Person" Polaroid Photo
+                        </label>
+
+                        <div class="flex items-center gap-3.5 mb-3">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#e0c3fc] to-[#9d4edd] overflow-hidden flex items-center justify-center border-2 border-lilac/50 shrink-0">
+                                <img id="drawerPhotoPreview" src="" alt="Preview" style="display:none" class="w-full h-full object-cover">
+                                <span id="drawerPhotoPlaceholder" class="text-2xl">💜</span>
+                            </div>
+
+                            <div class="flex-1 flex flex-col gap-2">
+                                <button type="button" id="drawerUploadBtn" class="w-full py-2 px-3 rounded-xl bg-amethyst/45 hover:bg-amethyst/65 border border-lilac/40 text-warmcream font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+                                    <span>📷</span>
+                                    <span>Choose Photo From Device</span>
+                                </button>
+                                <button type="button" id="drawerRemovePhotoBtn" style="display:none" class="w-full py-1.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 text-lavblush/85 font-bold text-[11px] transition cursor-pointer">
+                                    Remove Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input id="inputPhotoUrl" type="text" placeholder="Or paste image filename / URL..." class="flex-1 px-3 py-2 rounded-xl bg-twilight border border-lilac/30 text-warmcream font-bold text-xs focus:outline-none focus:border-orchid">
+                            <button type="button" id="applyPhotoUrlBtn" class="px-3 py-2 rounded-xl bg-lilac/20 hover:bg-lilac/30 text-lilac font-extrabold text-xs cursor-pointer">
+                                Use
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Her Name -->
+                    <div>
+                        <label for="inputCrushName" class="block text-xs font-extrabold uppercase tracking-wider text-lilac mb-1.5">Her Name</label>
+                        <input id="inputCrushName" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-twilight/80 border-2 border-lilac/30 text-warmcream font-bold text-sm focus:outline-none focus:border-orchid">
+                    </div>
+
+                    <!-- Your Name -->
+                    <div>
+                        <label for="inputSenderName" class="block text-xs font-extrabold uppercase tracking-wider text-lilac mb-1.5">Your Name</label>
+                        <input id="inputSenderName" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-twilight/80 border-2 border-lilac/30 text-warmcream font-bold text-sm focus:outline-none focus:border-orchid">
+                    </div>
+
+                    <!-- Hero Subtitle -->
+                    <div>
+                        <label for="inputHeroSub" class="block text-xs font-extrabold uppercase tracking-wider text-lilac mb-1.5">Hero Subtitle</label>
+                        <input id="inputHeroSub" type="text" class="w-full px-4 py-2.5 rounded-2xl bg-twilight/80 border-2 border-lilac/30 text-warmcream font-bold text-sm focus:outline-none focus:border-orchid">
+                    </div>
+
+                    <!-- Confession Letter Message -->
+                    <div>
+                        <label for="inputLetterMsg" class="block text-xs font-extrabold uppercase tracking-wider text-lilac mb-1.5">Confession Letter Message</label>
+                        <textarea id="inputLetterMsg" rows="5" class="w-full px-4 py-2.5 rounded-2xl bg-twilight/80 border-2 border-lilac/30 text-warmcream font-bold text-sm focus:outline-none focus:border-orchid leading-relaxed"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-lilac/20 flex gap-3">
+                <button type="button" id="resetDrawerBtn" class="px-4 py-3 rounded-2xl lav-glass text-xs font-extrabold text-lavblush hover:text-white cursor-pointer">
+                    Reset to Code
+                </button>
+                <button type="button" id="saveDrawerBtn" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#c77dff] to-[#9d4edd] text-warmcream font-display font-bold text-base shadow-lg hover:opacity-95 transition cursor-pointer">
+                    Save Changes 💜
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SELF-CONTAINED JAVASCRIPT (CONFIG-FIRST & CRASH-PROOF)                -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            /* -----------------------------------------------------------------
+             * 1. SAFE STORAGE WRAPPER & CONFIG SYNC
+             * ----------------------------------------------------------------- */
+            const STORAGE_KEY = 'lavender_confession_data_v3';
+
+            function safeGetStorage(key) {
+                try { return window.localStorage.getItem(key); } catch (e) { return null; }
+            }
+            function safeSetStorage(key, value) {
+                try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+            }
+            function safeRemoveStorage(key) {
+                try { window.localStorage.removeItem(key); } catch (e) {}
+            }
+
+            // Build a fingerprint of CONFIG so direct code edits automatically override stale browser cache!
+            const configFingerprint = JSON.stringify({
+                crushName: CONFIG.crushName,
+                senderName: CONFIG.senderName,
+                musicUrl: CONFIG.musicUrl,
+                photoUrl: CONFIG.photoUrl,
+                heroSubtitle: CONFIG.heroSubtitle,
+                letterText: CONFIG.letterText
+            });
+
+            let state = {
+                crushName: CONFIG.crushName,
+                senderName: CONFIG.senderName,
+                musicUrl: CONFIG.musicUrl,
+                photoData: CONFIG.photoUrl,
+                heroSubtitle: CONFIG.heroSubtitle,
+                letterText: CONFIG.letterText,
+                _fp: configFingerprint
+            };
+
+            const savedRaw = safeGetStorage(STORAGE_KEY);
+            if (savedRaw) {
+                try {
+                    const parsed = JSON.parse(savedRaw);
+                    // Only restore drawer edits if the user hasn't edited CONFIG in the HTML file since saving
+                    if (parsed && parsed._fp === configFingerprint) {
+                        state = Object.assign({}, state, parsed);
+                    } else {
+                        safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+                    }
+                } catch (e) {}
+            }
+
+            /* -----------------------------------------------------------------
+             * 2. AUDIO ENGINE (CUSTOM MP3/AUDIO OR BUILT-IN MUSIC BOX)
+             * ----------------------------------------------------------------- */
+            const customAudioEl = new Audio();
+            customAudioEl.loop = true;
+
+            const musicBox = (function () {
+                let audioCtx = null;
+                let loopTimer = null;
+                let isPlaying = false;
+                let step = 0;
+
+                const notes = [
+                    523.25, 659.25, 783.99, 987.77,
+                    880.00, 783.99, 659.25, 587.33,
+                    659.25, 783.99, 1046.50, 987.77,
+                    783.99, 659.25, 587.33, 523.25
+                ];
+
+                function ensureContext() {
+                    try {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioContextClass) return null;
+                        if (!audioCtx) audioCtx = new AudioContextClass();
+                        if (audioCtx.state === 'suspended') audioCtx.resume();
+                        return audioCtx;
+                    } catch (e) { return null; }
+                }
+
+                function playPluck(freq, duration, volume) {
+                    const ctx = ensureContext();
+                    if (!ctx) return;
+                    try {
+                        const now = ctx.currentTime;
+                        const osc = ctx.createOscillator();
+                        const overtone = ctx.createOscillator();
+                        const gain = ctx.createGain();
+
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+
+                        overtone.type = 'triangle';
+                        overtone.frequency.setValueAtTime(freq * 2, now);
+
+                        const overtoneGain = ctx.createGain();
+                        overtoneGain.gain.setValueAtTime(0.18, now);
+
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                        osc.connect(gain);
+                        overtone.connect(overtoneGain);
+                        overtoneGain.connect(gain);
+                        gain.connect(ctx.destination);
+
+                        osc.start(now);
+                        overtone.start(now);
+                        osc.stop(now + duration + 0.05);
+                        overtone.stop(now + duration + 0.05);
+                    } catch (e) {}
+                }
+
+                function startSynth() {
+                    const ctx = ensureContext();
+                    if (!ctx) return;
+                    clearInterval(loopTimer);
+                    playPluck(notes[step % notes.length], 1.1, 0.08);
+                    step++;
+                    loopTimer = setInterval(function () {
+                        if (!isPlaying || state.musicUrl) return;
+                        playPluck(notes[step % notes.length], 1.1, 0.08);
+                        step++;
+                    }, 520);
+                }
+
+                function start() {
+                    isPlaying = true;
+                    if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+                    if (state.musicUrl) {
+                        customAudioEl.src = state.musicUrl;
+                        customAudioEl.play().catch(function () {
+                            // Fallback to gentle music box if custom file is missing/blocked
+                            startSynth();
+                        });
+                    } else {
+                        try { customAudioEl.pause(); } catch (e) {}
+                        startSynth();
+                    }
+                }
+
+                function stop() {
+                    isPlaying = false;
+                    if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+                    try { customAudioEl.pause(); } catch (e) {}
+                }
+
+                function playSparkle() {
+                    playPluck(1046.50, 0.35, 0.09);
+                    setTimeout(function () { playPluck(1318.51, 0.45, 0.08); }, 70);
+                }
+
+                function playCelebration() {
+                    [523.25, 659.25, 783.99, 1046.50].forEach(function (f, idx) {
+                        setTimeout(function () { playPluck(f, 0.85, 0.1); }, idx * 90);
+                    });
+                }
+
+                return {
+                    start: start,
+                    stop: stop,
+                    playSparkle: playSparkle,
+                    playCelebration: playCelebration,
+                    getState: function () { return isPlaying; }
+                };
+            })();
+
+            /* -----------------------------------------------------------------
+             * 3. LIVE RENDERING FROM CONFIG + STATE
+             * ----------------------------------------------------------------- */
+            function renderPolaroid() {
+                const polaroidImg = document.getElementById('polaroidImg');
+                const polaroidVignette = document.getElementById('polaroidVignette');
+                const polaroidPlaceholder = document.getElementById('polaroidPlaceholder');
+                const badgeLabel = document.getElementById('polaroidBadgeLabel');
+
+                const drawerPreview = document.getElementById('drawerPhotoPreview');
+                const drawerPlaceholder = document.getElementById('drawerPhotoPlaceholder');
+                const drawerRemoveBtn = document.getElementById('drawerRemovePhotoBtn');
+
+                if (state.photoData) {
+                    polaroidImg.src = state.photoData;
+                    polaroidImg.style.display = 'block';
+                    polaroidVignette.style.display = 'block';
+                    polaroidPlaceholder.style.display = 'none';
+                    badgeLabel.textContent = 'Change Photo';
+
+                    drawerPreview.src = state.photoData;
+                    drawerPreview.style.display = 'block';
+                    drawerPlaceholder.style.display = 'none';
+                    drawerRemoveBtn.style.display = 'block';
+                } else {
+                    polaroidImg.removeAttribute('src');
+                    polaroidImg.style.display = 'none';
+                    polaroidVignette.style.display = 'none';
+                    polaroidPlaceholder.style.display = 'flex';
+                    badgeLabel.textContent = 'Add Photo';
+
+                    drawerPreview.removeAttribute('src');
+                    drawerPreview.style.display = 'none';
+                    drawerPlaceholder.style.display = 'block';
+                    drawerRemoveBtn.style.display = 'none';
+                }
+            }
+
+            document.getElementById('polaroidImg').addEventListener('error', function () {
+                state.photoData = '';
+                renderPolaroid();
+            });
+
+            function renderAll() {
+                document.querySelectorAll('.crush-name').forEach(function (el) {
+                    el.textContent = state.crushName || 'Cutie';
+                });
+                document.querySelectorAll('.sender-name').forEach(function (el) {
+                    el.textContent = state.senderName || 'Your Admirer';
+                });
+
+                document.getElementById('introBadgeEl').textContent = CONFIG.introBadge;
+                document.getElementById('introTitleEl').textContent = CONFIG.introTitle;
+                document.getElementById('introSubtitleEl').textContent = CONFIG.introSubtitle;
+                document.getElementById('heroBadgeEl').textContent = CONFIG.heroBadge;
+                document.getElementById('heroSubtitleEl').textContent = state.heroSubtitle;
+                document.getElementById('polaroidCaptionEl').textContent = CONFIG.polaroidCaption;
+
+                document.getElementById('bentoTitleEl').textContent = CONFIG.bentoTitle;
+                document.getElementById('card1TitleEl').textContent = CONFIG.card1Title;
+                document.getElementById('card1TextEl').textContent = CONFIG.card1Text;
+                document.getElementById('card2TitleEl').textContent = CONFIG.card2Title;
+                document.getElementById('card2TextEl').textContent = CONFIG.card2Text;
+                document.getElementById('card3TitleEl').textContent = CONFIG.card3Title;
+                document.getElementById('card3TextEl').textContent = CONFIG.card3Text;
+                document.getElementById('card4TitleEl').textContent = CONFIG.card4Title;
+                document.getElementById('card4TextEl').textContent = CONFIG.card4Text;
+
+                document.getElementById('letterSectionTitleEl').textContent = CONFIG.letterSectionTitle;
+                document.getElementById('letterSignOffEl').textContent = CONFIG.letterSignOff;
+                document.getElementById('dodgeHintText').textContent = CONFIG.questionSubtitle;
+                document.getElementById('yesBtn').textContent = CONFIG.yesButtonText;
+                document.getElementById('noBtn').textContent = CONFIG.noButtonText;
+
+                const container = document.getElementById('letterParagraphsContainer');
+                container.innerHTML = '';
+                const paragraphs = (state.letterText || CONFIG.letterText)
+                    .split('\n')
+                    .map(function (line) { return line.trim(); })
+                    .filter(Boolean);
+
+                paragraphs.forEach(function (text) {
+                    const p = document.createElement('p');
+                    p.textContent = text;
+                    container.appendChild(p);
+                });
+
+                // Render Date Ideas dynamically
+                const dateGrid = document.getElementById('dateChoicesGrid');
+                dateGrid.innerHTML = '';
+                CONFIG.dateIdeas.forEach(function (idea, idx) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'date-choice-btn lav-glass rounded-2xl p-3 text-center hover:scale-105 transition cursor-pointer flex flex-col items-center gap-1' + (idx === 0 ? ' border-warmcream bg-amethyst/35' : '');
+                    const iconSpan = document.createElement('span');
+                    iconSpan.className = 'text-2xl';
+                    iconSpan.textContent = idea.icon;
+                    const labelSpan = document.createElement('span');
+                    labelSpan.className = 'font-display text-xs sm:text-sm font-bold text-warmcream';
+                    labelSpan.textContent = idea.title.replace(idea.icon, '').trim();
+                    btn.appendChild(iconSpan);
+                    btn.appendChild(labelSpan);
+                    btn.addEventListener('click', function () {
+                        selectDateIdea(btn, idea.title, idea.subtitle);
+                    });
+                    dateGrid.appendChild(btn);
+                });
+
+                if (CONFIG.dateIdeas[0]) {
+                    document.getElementById('ticketDateTitle').textContent = CONFIG.dateIdeas[0].title;
+                    document.getElementById('ticketDateSubtitle').textContent = CONFIG.dateIdeas[0].subtitle;
+                }
+
+                const removeMusicBtn = document.getElementById('drawerRemoveMusicBtn');
+                const musicFileLabel = document.getElementById('musicFileLabel');
+                if (state.musicUrl) {
+                    removeMusicBtn.style.display = 'block';
+                    musicFileLabel.textContent = state.musicUrl.startsWith('data:') ? 'Custom Audio Loaded ✓' : 'Change Audio File';
+                } else {
+                    removeMusicBtn.style.display = 'none';
+                    musicFileLabel.textContent = 'Choose Audio File';
+                }
+
+                renderPolaroid();
+            }
+
+            /* -----------------------------------------------------------------
+             * 4. POLAROID PHOTO UPLOAD & CUSTOM MUSIC UPLOAD
+             * ----------------------------------------------------------------- */
+            const polaroidFileInput = document.getElementById('polaroidFileInput');
+            const polaroidFrame = document.getElementById('polaroidFrame');
+            const drawerUploadBtn = document.getElementById('drawerUploadBtn');
+
+            function processImageFile(file) {
+                if (!file || !file.type || !file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const MAX_SIZE = 700;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > MAX_SIZE || h > MAX_SIZE) {
+                            if (w > h) { h = Math.round((h * MAX_SIZE) / w); w = MAX_SIZE; }
+                            else { w = Math.round((w * MAX_SIZE) / h); h = MAX_SIZE; }
+                        }
+                        const offscreen = document.createElement('canvas');
+                        offscreen.width = w;
+                        offscreen.height = h;
+                        offscreen.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                        state.photoData = offscreen.toDataURL('image/jpeg', 0.85);
+                        safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+                        renderPolaroid();
+                        musicBox.playSparkle();
+                        const rect = polaroidFrame.getBoundingClientRect();
+                        burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+                    };
+                    img.src = evt.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            polaroidFrame.addEventListener('click', function () { polaroidFileInput.click(); });
+            polaroidFrame.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); polaroidFileInput.click(); }
+            });
+            drawerUploadBtn.addEventListener('click', function () { polaroidFileInput.click(); });
+            polaroidFileInput.addEventListener('change', function (e) {
+                if (e.target.files && e.target.files[0]) { processImageFile(e.target.files[0]); e.target.value = ''; }
+            });
+
+            polaroidFrame.addEventListener('dragover', function (e) { e.preventDefault(); polaroidFrame.classList.add('ring-4', 'ring-warmcream'); });
+            polaroidFrame.addEventListener('dragleave', function () { polaroidFrame.classList.remove('ring-4', 'ring-warmcream'); });
+            polaroidFrame.addEventListener('drop', function (e) {
+                e.preventDefault();
+                polaroidFrame.classList.remove('ring-4', 'ring-warmcream');
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) processImageFile(e.dataTransfer.files[0]);
+            });
+
+            document.getElementById('applyPhotoUrlBtn').addEventListener('click', function () {
+                const urlVal = document.getElementById('inputPhotoUrl').value.trim();
+                if (!urlVal) return;
+                state.photoData = urlVal;
+                safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+                renderPolaroid();
+                musicBox.playSparkle();
+            });
+
+            document.getElementById('drawerRemovePhotoBtn').addEventListener('click', function () {
+                state.photoData = '';
+                document.getElementById('inputPhotoUrl').value = '';
+                safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+                renderPolaroid();
+            });
+
+            // Audio File Upload in Drawer
+            const musicFileInput = document.getElementById('musicFileInput');
+            document.getElementById('drawerUploadMusicBtn').addEventListener('click', function () { musicFileInput.click(); });
+            musicFileInput.addEventListener('change', function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (evt) {
+                    state.musicUrl = evt.target.result;
+                    document.getElementById('inputMusicUrl').value = file.name;
+                    safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+                    renderAll();
+                    if (musicBox.getState()) musicBox.start();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('drawerRemoveMusicBtn').addEventListener('click', function () {
+                state.musicUrl = '';
+                document.getElementById('inputMusicUrl').value = '';
+                safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+                renderAll();
+                if (musicBox.getState()) musicBox.start();
+            });
+
+            /* -----------------------------------------------------------------
+             * 5. BACKGROUND LAVENDER PETALS, SPARKLES & BURST CANVAS
+             * ----------------------------------------------------------------- */
+            const canvas = document.getElementById('lavenderCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0, petals = [], sparkles = [], activeBursts = [];
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function initAmbientParticles() {
+                petals = [];
+                sparkles = [];
+                const pCount = Math.min(Math.floor(width / 34), 32);
+                const colors = ['#e0c3fc', '#c77dff', '#f3d5ff', '#9d4edd'];
+                for (let i = 0; i < pCount; i++) {
+                    petals.push({
+                        x: Math.random() * width, y: Math.random() * height,
+                        rx: Math.random() * 5 + 4, ry: Math.random() * 9 + 6,
+                        vx: (Math.random() - 0.5) * 0.5, vy: Math.random() * 0.65 + 0.3,
+                        angle: Math.random() * Math.PI * 2, vAngle: (Math.random() - 0.5) * 0.025,
+                        color: colors[i % colors.length], alpha: Math.random() * 0.4 + 0.25
+                    });
+                }
+                const sCount = Math.min(Math.floor(width / 30), 36);
+                for (let i = 0; i < sCount; i++) {
+                    sparkles.push({
+                        x: Math.random() * width, y: Math.random() * height,
+                        size: Math.random() * 2.5 + 1.5, phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.04 + 0.015
+                    });
+                }
+            }
+
+            function burstParticles(cx, cy, count) {
+                const palette = ['#e0c3fc', '#c77dff', '#9d4edd', '#f3d5ff', '#fff9fb'];
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 7.5 + 2.2;
+                    activeBursts.push({
+                        x: cx, y: cy,
+                        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2.2,
+                        size: Math.random() * 11 + 6,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        alpha: 1, rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.14,
+                        isHeart: Math.random() > 0.35
+                    });
+                }
+            }
+
+            function drawHeartShape(x, y, s, color, alpha, rot) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rot);
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const top = s * 0.3;
+                ctx.moveTo(0, top);
+                ctx.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, top);
+                ctx.bezierCurveTo(-s / 2, (s + top) / 2, 0, (s + top) / 1.4, 0, s);
+                ctx.bezierCurveTo(0, (s + top) / 1.4, s / 2, (s + top) / 2, s / 2, top);
+                ctx.bezierCurveTo(s / 2, 0, 0, 0, 0, top);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function animateCanvas() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < petals.length; i++) {
+                    const p = petals[i];
+                    p.x += p.vx + Math.sin(p.angle) * 0.35;
+                    p.y += p.vy;
+                    p.angle += p.vAngle;
+                    if (p.y > height + 20) { p.y = -20; p.x = Math.random() * width; }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+                for (let i = 0; i < sparkles.length; i++) {
+                    const sp = sparkles[i];
+                    sp.phase += sp.speed;
+                    const a = (Math.sin(sp.phase) + 1) * 0.38 + 0.12;
+                    ctx.save();
+                    ctx.translate(sp.x, sp.y);
+                    ctx.globalAlpha = a;
+                    ctx.fillStyle = '#fff9fb';
+                    ctx.beginPath();
+                    ctx.moveTo(0, -sp.size * 2);
+                    ctx.lineTo(sp.size * 0.5, -sp.size * 0.5);
+                    ctx.lineTo(sp.size * 2, 0);
+                    ctx.lineTo(sp.size * 0.5, sp.size * 0.5);
+                    ctx.lineTo(0, sp.size * 2);
+                    ctx.lineTo(-sp.size * 0.5, sp.size * 0.5);
+                    ctx.lineTo(-sp.size * 2, 0);
+                    ctx.lineTo(-sp.size * 0.5, -sp.size * 0.5);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.restore();
+                }
+                for (let i = activeBursts.length - 1; i >= 0; i--) {
+                    const b = activeBursts[i];
+                    b.x += b.vx; b.y += b.vy; b.vy += 0.14; b.vx *= 0.985; b.rot += b.vRot; b.alpha -= 0.012;
+                    if (b.isHeart) drawHeartShape(b.x, b.y, b.size, b.color, Math.max(0, b.alpha), b.rot);
+                    else {
+                        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+                        ctx.globalAlpha = Math.max(0, b.alpha); ctx.fillStyle = b.color;
+                        ctx.beginPath(); ctx.ellipse(0, 0, b.size * 0.45, b.size * 0.8, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                    }
+                    if (b.alpha <= 0) activeBursts.splice(i, 1);
+                }
+                requestAnimationFrame(animateCanvas);
+            }
+
+            window.addEventListener('resize', function () { resizeCanvas(); initAmbientParticles(); });
+            resizeCanvas();
+            initAmbientParticles();
+            animateCanvas();
+
+            /* -----------------------------------------------------------------
+             * 6. SILK CURTAIN INTRO & MUSIC TOGGLE
+             * ----------------------------------------------------------------- */
+            const introOverlay = document.getElementById('introOverlay');
+            const mainContent = document.getElementById('mainContent');
+            const topBar = document.getElementById('topBar');
+            const musicStatusText = document.getElementById('musicStatusText');
+            const musicEq = document.getElementById('musicEq');
+            let portalOpened = false;
+
+            function openIntroPortal() {
+                if (portalOpened) return;
+                portalOpened = true;
+                musicBox.start();
+                updateMusicButtonUI();
+                burstParticles(width / 2, height / 2, 70);
+                introOverlay.classList.add('curtains-open');
+                introOverlay.style.pointerEvents = 'none';
+                mainContent.classList.remove('opacity-0');
+                topBar.classList.remove('opacity-0');
+                setTimeout(function () { introOverlay.style.display = 'none'; }, 1150);
+            }
+
+            document.getElementById('openPortalBtn').addEventListener('click', openIntroPortal);
+            document.getElementById('openPortalIconBtn').addEventListener('click', openIntroPortal);
+
+            function updateMusicButtonUI() {
+                if (musicBox.getState()) {
+                    musicStatusText.textContent = 'Music: On';
+                    musicEq.classList.remove('opacity-30');
+                } else {
+                    musicStatusText.textContent = 'Music: Off';
+                    musicEq.classList.add('opacity-30');
+                }
+            }
+
+            document.getElementById('musicToggleBtn').addEventListener('click', function () {
+                if (musicBox.getState()) musicBox.stop();
+                else musicBox.start();
+                updateMusicButtonUI();
+            });
+
+            /* -----------------------------------------------------------------
+             * 7. HEARTBEAT SYNC INTERACTIVE WIDGET
+             * ----------------------------------------------------------------- */
+            let syncValue = 25, holdTimer = null;
+            const heartSyncBtn = document.getElementById('heartSyncBtn');
+            const syncProgressBar = document.getElementById('syncProgressBar');
+            const syncStatusText = document.getElementById('syncStatusText');
+            const pulseRing1 = document.getElementById('pulseRing1');
+            const pulseRing2 = document.getElementById('pulseRing2');
+
+            function triggerPulseRings() {
+                pulseRing1.classList.remove('pulse-ring-active');
+                pulseRing2.classList.remove('pulse-ring-active');
+                void pulseRing1.offsetWidth;
+                pulseRing1.classList.add('pulse-ring-active');
+                setTimeout(function () { pulseRing2.classList.add('pulse-ring-active'); }, 140);
+            }
+
+            function boostHeartbeatSync() {
+                triggerPulseRings();
+                musicBox.playSparkle();
+                const rect = heartSyncBtn.getBoundingClientRect();
+                burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+
+                if (syncValue < 100) {
+                    syncValue = Math.min(100, syncValue + 15);
+                    syncProgressBar.style.width = syncValue + '%';
+                    if (syncValue < 100) {
+                        syncStatusText.textContent = 'Syncing heartbeats... (' + syncValue + '%)';
+                    } else {
+                        syncStatusText.textContent = '100% Soulmate Sync! 💜✨';
+                        syncStatusText.classList.add('text-warmcream');
+                        burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+                    }
+                } else {
+                    syncStatusText.textContent = '100% Soulmate Sync! 💜✨';
+                }
+            }
+
+            heartSyncBtn.addEventListener('click', boostHeartbeatSync);
+            heartSyncBtn.addEventListener('mousedown', function () { holdTimer = setInterval(boostHeartbeatSync, 320); });
+            heartSyncBtn.addEventListener('touchstart', function () { holdTimer = setInterval(boostHeartbeatSync, 320); }, { passive: true });
+            window.addEventListener('mouseup', function () { clearInterval(holdTimer); });
+            window.addEventListener('touchend', function () { clearInterval(holdTimer); });
+
+            /* -----------------------------------------------------------------
+             * 8. BENTO CARD SPARKLE POP & WAX-SEALED LETTER
+             * ----------------------------------------------------------------- */
+            window.popBentoCard = function (cardEl) {
+                const rect = cardEl.getBoundingClientRect();
+                burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+                musicBox.playSparkle();
+                const pill = cardEl.querySelector('.bento-pill');
+                if (pill) pill.textContent = 'Adored 💜';
+            };
+
+            let sealBroken = false;
+            function breakWaxSeal() {
+                if (sealBroken) return;
+                sealBroken = true;
+                const sealBtn = document.getElementById('waxSealBtn');
+                const sealedView = document.getElementById('waxSealedView');
+                const unsealedView = document.getElementById('letterUnsealedView');
+                const rect = sealBtn.getBoundingClientRect();
+                burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
+                musicBox.playCelebration();
+                sealBtn.classList.add('seal-broken');
+                setTimeout(function () {
+                    sealedView.classList.add('hidden');
+                    unsealedView.classList.remove('hidden');
+                    requestAnimationFrame(function () { unsealedView.classList.remove('opacity-0'); });
+                }, 460);
+            }
+
+            document.getElementById('waxSealBtn').addEventListener('click', breakWaxSeal);
+            document.getElementById('waxSealPillBtn').addEventListener('click', breakWaxSeal);
+
+            /* -----------------------------------------------------------------
+             * 9. PLAYFUL DODGING "NO" BUTTON & VIP DATE PASS GENERATOR
+             * ----------------------------------------------------------------- */
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const dodgeHintText = document.getElementById('dodgeHintText');
+            const finaleCard = document.getElementById('finaleCard');
+            const funnyLabels = ['Are you sure? 🥺', 'Nice try! 💜', 'Wrong button hehe ✨', 'Too slow! 🔮', 'Oops, slipped away! 🦋', 'Click the purple one! 💜'];
+            let dodgeCount = 0;
+
+            function moveNoButtonSafely(e) {
+                if (e) e.preventDefault();
+                noBtn.textContent = funnyLabels[dodgeCount % funnyLabels.length];
+                dodgeHintText.textContent = "Hehe, that button doesn't want to be clicked! 💜";
+                const yesScale = Math.min(1 + (dodgeCount + 1) * 0.06, 1.32);
+                const noScale = Math.max(1 - (dodgeCount + 1) * 0.04, 0.75);
+                yesBtn.style.transform = 'scale(' + yesScale + ')';
+                const cardRect = finaleCard.getBoundingClientRect();
+                const maxOffsetX = Math.max(45, Math.min((cardRect.width / 2) - 85, 135));
+                const maxOffsetY = window.innerWidth < 640 ? 35 : 55;
+                const offsetX = (Math.random() * 2 - 1) * maxOffsetX;
+                const offsetY = (Math.random() * 2 - 1) * maxOffsetY;
+                noBtn.style.transform = 'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + noScale + ')';
+                dodgeCount++;
+            }
+
+            noBtn.addEventListener('mouseover', moveNoButtonSafely);
+            noBtn.addEventListener('touchstart', moveNoButtonSafely, { passive: false });
+            noBtn.addEventListener('click', moveNoButtonSafely);
+
+            yesBtn.addEventListener('click', function () {
+                musicBox.playCelebration();
+                burstParticles(width / 2, height / 2, 95);
+                setTimeout(function () { burstParticles(width * 0.28, height * 0.42, 45); }, 350);
+                setTimeout(function () { burstParticles(width * 0.72, height * 0.42, 45); }, 650);
+                const qView = document.getElementById('questionView');
+                const cView = document.getElementById('celebrationView');
+                qView.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-500');
+                setTimeout(function () {
+                    qView.classList.add('hidden');
+                    cView.classList.remove('hidden');
+                    requestAnimationFrame(function () { cView.classList.remove('opacity-0'); });
+                }, 400);
+            });
+
+            window.selectDateIdea = function (btnEl, title, subtitle) {
+                document.querySelectorAll('.date-choice-btn').forEach(function (btn) {
+                    btn.classList.remove('border-warmcream', 'bg-amethyst/35');
+                });
+                btnEl.classList.add('border-warmcream', 'bg-amethyst/35');
+                document.getElementById('ticketDateTitle').textContent = title;
+                document.getElementById('ticketDateSubtitle').textContent = subtitle;
+                const ticket = document.getElementById('vipTicket');
+                ticket.classList.add('scale-105');
+                setTimeout(function () { ticket.classList.remove('scale-105'); }, 240);
+                musicBox.playSparkle();
+                burstParticles(width / 2, height / 2, 35);
+            };
+
+            document.getElementById('showerHeartsBtn').addEventListener('click', function () {
+                musicBox.playCelebration();
+                burstParticles(width / 2, height / 2, 85);
+            });
+
+            /* -----------------------------------------------------------------
+             * 10. CUSTOMIZE DRAWER CONTROLS
+             * ----------------------------------------------------------------- */
+            const customizeDrawer = document.getElementById('customizeDrawer');
+            const inputCrushName = document.getElementById('inputCrushName');
+            const inputSenderName = document.getElementById('inputSenderName');
+            const inputHeroSub = document.getElementById('inputHeroSub');
+            const inputLetterMsg = document.getElementById('inputLetterMsg');
+            const inputPhotoUrl = document.getElementById('inputPhotoUrl');
+            const inputMusicUrl = document.getElementById('inputMusicUrl');
+
+            document.getElementById('openDrawerBtn').addEventListener('click', function () {
+                inputCrushName.value = state.crushName;
+                inputSenderName.value = state.senderName;
+                inputHeroSub.value = state.heroSubtitle;
+                inputLetterMsg.value = state.letterText;
+                inputPhotoUrl.value = state.photoData && !state.photoData.startsWith('data:') ? state.photoData : '';
+                inputMusicUrl.value = state.musicUrl && !state.musicUrl.startsWith('data:') ? state.musicUrl : '';
+                customizeDrawer.classList.remove('hidden');
+            });
+
+            document.getElementById('closeDrawerBtn').addEventListener('click', function () {
+                customizeDrawer.classList.add('hidden');
+            });
+
+            document.getElementById('saveDrawerBtn').addEventListener('click', function () {
+                if (inputCrushName.value.trim()) state.crushName = inputCrushName.value.trim();
+                if (inputSenderName.value.trim()) state.senderName = inputSenderName.value.trim();
+                if (inputHeroSub.value.trim()) state.heroSubtitle = inputHeroSub.value.trim();
+                if (inputLetterMsg.value.trim()) state.letterText = inputLetterMsg.value.trim();
+
+                const urlCandidate = inputPhotoUrl.value.trim();
+                if (urlCandidate) state.photoData = urlCandidate;
+
+                const musicCandidate = inputMusicUrl.value.trim();
+                if (musicCandidate) state.musicUrl = musicCandidate;
+
+                safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+                renderAll();
+                if (musicBox.getState()) musicBox.start();
+                customizeDrawer.classList.add('hidden');
+                musicBox.playSparkle();
+            });
+
+            document.getElementById('resetDrawerBtn').addEventListener('click', function () {
+                state = {
+                    crushName: CONFIG.crushName,
+                    senderName: CONFIG.senderName,
+                    musicUrl: CONFIG.musicUrl,
+                    photoData: CONFIG.photoUrl,
+                    heroSubtitle: CONFIG.heroSubtitle,
+                    letterText: CONFIG.letterText,
+                    _fp: configFingerprint
+                };
+                inputPhotoUrl.value = '';
+                inputMusicUrl.value = '';
+                safeRemoveStorage(STORAGE_KEY);
+                renderAll();
+                if (musicBox.getState()) musicBox.start();
+                customizeDrawer.classList.add('hidden');
+            });
+
+            renderAll();
+        });
+    </script>
+</body>
+</html>
